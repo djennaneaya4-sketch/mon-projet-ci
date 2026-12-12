@@ -6,32 +6,47 @@ on:
     branches:
       - main
 
+  pull_request:
+    branches:
+      - main
+
 jobs:
+
   build:
     name: Build
     runs-on: ubuntu-latest
+
     steps:
       - name: Recuperer le projet
         uses: actions/checkout@v6
 
-      - name: Construire le projet
-        run: echo "Construction du projet"
+      - name: Construction du projet
+        run: echo "Construction du projet reussie"
 
   test:
     name: Test
     needs: build
     runs-on: ubuntu-latest
+
     steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v6
+
       - name: Verifier les fichiers
         run: |
+          ls -la
           test -f index.html
           test -f style.css
-          echo "Tests reussis"
+          echo "Tous les tests sont reussis"
 
   deploy:
     name: Deploy
     needs: test
     runs-on: ubuntu-latest
+
     steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v6
+
       - name: Deploiement
         run: echo "Projet pret pour le deploiement"
